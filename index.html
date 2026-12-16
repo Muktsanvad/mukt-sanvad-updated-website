@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172033">
+  <meta name="description" content="मुक्त संवाद — डिजिटल समाचार पत्र">
+  <title>मुक्त संवाद | Mukt Sanvad</title>
+  <link rel="stylesheet" href="./style.css">
+  <script data-goatcounter="https://muktsanvad.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="मुक्त संवाद होम">
+      <img class="brand-logo" src="./mukt-sanvad-logo.jpg" alt="मुक्त संवाद">
+      <span class="brand-caption">राष्ट्रीय हिंदी साप्ताहिक समाचार पत्र</span>
+    </a>
+    <div class="top-actions">
+      <a class="button light" href="./newspaper.pdf" download>ई-पेपर डाउनलोड</a>
+      <a class="button whatsapp" href="https://whatsapp.com/channel/0029VbE4Nj9JZg4DzTiA9h2l" target="_blank" rel="noopener">WhatsApp चैनल फॉलो करें</a>
+      <button id="fullscreenBtn" class="button outline" type="button">फुल स्क्रीन</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">MUKT SANVAD · DIGITAL EDITION</p>
+      <h1>मुक्त संवाद</h1>
+      <p class="subtitle">आपका अपना समाचार पत्र — अब डिजिटल पन्नों के साथ</p>
+    </section>
+
+    <section id="adsTop" class="ad-slot ad-slot-wide" aria-label="ऊपर के विज्ञापन" hidden></section>
+
+    <div class="reader-layout">
+      <section class="reader" aria-label="अखबार रीडर">
+        <div class="reader-head">
+          <div>
+            <strong>12 दिसंबर 2026 का अंक</strong>
+            <span id="pageStatus" aria-live="polite">PDF लोड हो रही है…</span>
+          </div>
+          <a class="download-link" href="./newspaper.pdf" download>↓ ई-पेपर डाउनलोड करें</a>
+        </div>
+
+        <div class="stage" id="stage">
+          <button id="prevBtn" class="nav-arrow prev" type="button" aria-label="पिछला पन्ना">‹</button>
+          <div class="book" id="book">
+            <div id="flipBook" class="flip-book" aria-label="पलटने योग्य अखबार"></div>
+          </div>
+          <div id="loading" class="loading">अखबार लोड हो रहा है…</div>
+          <div id="error" class="error" hidden>
+            <strong>PDF लोड नहीं हो सकी।</strong>
+            <p>कृपया इंटरनेट कनेक्शन और newspaper.pdf तथा PDF.js फाइलें जाँचें।</p>
+          </div>
+          <button id="nextBtn" class="nav-arrow next" type="button" aria-label="अगला पन्ना">›</button>
+        </div>
+
+        <div class="controls">
+          <button id="firstBtn" class="control" type="button">पहला</button>
+          <button id="prevSmall" class="control" type="button">← पिछला</button>
+          <label class="page-input">पेज
+            <input id="pageInput" type="number" min="1" value="1" inputmode="numeric">
+            <span id="totalPages">/ —</span>
+          </label>
+          <button id="nextSmall" class="control primary" type="button">अगला →</button>
+          <button id="lastBtn" class="control" type="button">आखिरी</button>
+        </div>
+
+        <div class="reader-foot">
+          <span>पन्ने पलटने के लिए किनारे को खींचें, स्वाइप करें या बटन दबाएँ</span>
+          <span id="zoomLabel">100%</span>
+        </div>
+        <div class="zoom-controls">
+          <button id="zoomOut" class="control" type="button" aria-label="ज़ूम कम करें">−</button>
+          <span id="zoomValue">100%</span>
+          <button id="zoomIn" class="control" type="button" aria-label="ज़ूम बढ़ाएँ">+</button>
+          <button id="zoomReset" class="control" type="button">Reset</button>
+          <button id="cropOpen" class="control primary" type="button">लेख काटें और शेयर करें</button>
+        </div>
+      </section>
+
+      <aside id="adsSidebar" class="ad-slot ad-slot-sidebar" aria-label="साइड विज्ञापन" hidden></aside>
+    </div>
+
+    <section id="adsBottom" class="ad-slot ad-slot-wide" aria-label="नीचे के विज्ञापन" hidden></section>
+
+    <section id="cropPanel" class="crop-panel" hidden>
+      <div class="crop-head">
+        <div>
+          <h2>लेख का हिस्सा चुनें</h2>
+          <p>नीचे पेज पर उंगली या माउस से खींचकर आयत बनाइए। चुने हुए हिस्से में तारीख और साभार अपने-आप जुड़ेंगे।</p>
+        </div>
+        <button id="cropClose" class="control" type="button">बंद करें</button>
+      </div>
+      <div class="crop-tools">
+        <span id="cropPageLabel">पेज 1</span>
+        <button id="cropPrev" class="control" type="button">← पिछला पेज</button>
+        <button id="cropNext" class="control" type="button">अगला पेज →</button>
+        <button id="cropClear" class="control" type="button">चयन हटाएँ</button>
+      </div>
+      <div class="crop-canvas-wrap">
+        <canvas id="cropCanvas" aria-label="लेख काटने के लिए पेज"></canvas>
+        <div id="cropSelection" class="crop-selection" hidden></div>
+      </div>
+      <p id="cropHint" class="crop-hint">पेज पर लेख के चारों ओर खींचकर चयन करें।</p>
+      <div class="crop-actions">
+        <button id="cropDownload" class="control" type="button" disabled>कटी तस्वीर डाउनलोड करें</button>
+        <button id="cropShare" class="control primary" type="button" disabled>WhatsApp पर शेयर करें</button>
+      </div>
+      <p class="crop-note">नोट: WhatsApp में तस्वीर भेजने की सुविधा आपके फोन/ब्राउज़र के शेयर विकल्प पर निर्भर करेगी। यदि शेयर विकल्प उपलब्ध नहीं हुआ, तो पहले तस्वीर डाउनलोड करें और WhatsApp में उसे संलग्न करें।</p>
+    </section>
+
+    <section class="about">
+      <div>
+        <h2>मुक्त संवाद पढ़ें</h2>
+        <p>पन्ने पलटकर पढ़ें या ई-पेपर अपने डिवाइस में डाउनलोड करें।</p>
+      </div>
+      <a class="button dark" href="./newspaper.pdf" download>अखबार डाउनलोड करें</a>
+    </section>
+
+    <footer>
+      <strong>मुक्त संवाद</strong> · राष्ट्रीय हिंदी साप्ताहिक समाचार पत्र
+      <div class="visitor-counter">
+        <span>मुक्त संवाद — कुल Page Views</span>
+        <div id="visitorCount">लोड हो रहा है...</div>
+      </div>
+      <p>© <span id="year"></span> Mukt Sanvad</p>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+  <script>
+    (function waitForGoatCounter() {
+      const display = document.getElementById("visitorCount");
+      if (!display) return;
+      if (window.goatcounter && typeof window.goatcounter.visit_count === "function") {
+        display.textContent = "";
+        window.goatcounter.visit_count({ path: "TOTAL", append: "#visitorCount", no_branding: true });
+      } else {
+        setTimeout(waitForGoatCounter, 500);
+      }
+    })();
+  </script>
+</body>
+</html>
