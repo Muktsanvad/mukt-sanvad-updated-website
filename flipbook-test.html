@@ -1,0 +1,297 @@
+
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172033">
+
+<title>मुक्त संवाद - Flip Test</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 15px;
+  background: #eef1f5;
+  color: #172033;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+
+h2 {
+  margin: 12px 0;
+  font-size: 25px;
+}
+
+.subtitle {
+  color: #667085;
+  margin-bottom: 25px;
+}
+
+#book {
+  margin: 20px auto;
+  width: min(90vw, 420px);
+  height: min(125vw, 590px);
+  background: white;
+}
+
+.page {
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #ddd;
+  font-size: 32px;
+  font-weight: bold;
+  color: #172033;
+}
+
+.page-content {
+  text-align: center;
+  padding: 20px;
+}
+
+.page-content small {
+  display: block;
+  font-size: 15px;
+  margin-top: 15px;
+  font-weight: normal;
+  color: #667085;
+}
+
+.controls {
+  margin: 25px auto;
+}
+
+button {
+  padding: 13px 22px;
+  margin: 5px;
+  border: 0;
+  border-radius: 9px;
+  background: #172033;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+#status {
+  margin: 20px auto;
+  padding: 12px;
+  max-width: 500px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+#error {
+  color: #b42318;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  #book {
+    width: 90vw;
+    height: 120vw;
+  }
+
+  button {
+    padding: 11px 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h2>मुक्त संवाद - Flip Test</h2>
+
+<p class="subtitle">
+Portrait Reverse Flip परीक्षण
+</p>
+
+<div id="book"></div>
+
+<div class="controls">
+
+<button id="prev">← पिछला</button>
+
+<button id="next">अगला →</button>
+
+</div>
+
+<div id="status">
+Library लोड हो रही है...
+</div>
+
+<div id="error"></div>
+
+<script type="module">
+
+const statusBox = document.getElementById("status");
+const errorBox = document.getElementById("error");
+
+const prevButton = document.getElementById("prev");
+const nextButton = document.getElementById("next");
+
+let pageFlip = null;
+
+let currentPage = 0;
+const totalPages = 8;
+
+function updateStatus() {
+
+  statusBox.textContent =
+    "वर्तमान पेज: " + (currentPage + 1) +
+    " / " + totalPages;
+
+  prevButton.disabled = currentPage <= 0;
+
+  nextButton.disabled =
+    currentPage >= totalPages - 1;
+}
+
+async function startFlipbook() {
+
+  try {
+
+    statusBox.textContent =
+      "नई Flipbook Library लोड हो रही है...";
+
+    const module = await import(
+      "https://esm.sh/@gullabs/flipbook-core@3.2.2"
+    );
+
+    const PageFlip = module.PageFlip;
+
+    if (!PageFlip) {
+      throw new Error(
+        "PageFlip Library नहीं मिली।"
+      );
+    }
+
+    statusBox.textContent =
+      "पन्ने तैयार हो रहे हैं...";
+
+    const container =
+      document.getElementById("book");
+
+    const pages = [];
+
+    for (let i = 1; i <= totalPages; i++) {
+
+      const page = document.createElement("div");
+
+      page.className = "page";
+
+      const content = document.createElement("div");
+
+      content.className = "page-content";
+
+      content.innerHTML =
+        "मुक्त संवाद" +
+        "<small>परीक्षण पेज " + i + "</small>";
+
+      page.appendChild(content);
+
+      pages.push(page);
+    }
+
+    pageFlip = new PageFlip(
+      container,
+      {
+        width: 400,
+        height: 560,
+
+        size: "stretch",
+
+        showCover: true,
+
+        usePortrait: true,
+
+        startPage: 0,
+
+        flippingTime: 850,
+
+        drawShadow: true,
+
+        maxShadowOpacity: 0.45,
+
+        mobileScrollSupport: false
+      }
+    );
+
+    pageFlip.on("flip", (event) => {
+
+      currentPage = Number(event.data);
+
+      updateStatus();
+
+    });
+
+    pageFlip.on("turnRejected", () => {
+
+      statusBox.textContent =
+        "यह पेज अभी Flip नहीं हो सका।";
+
+    });
+
+    pageFlip.loadFromHTML(pages);
+
+    currentPage =
+      pageFlip.getCurrentPageIndex();
+
+    updateStatus();
+
+    statusBox.textContent =
+      "Flipbook तैयार है। पन्ने पलटकर देखें।";
+
+  } catch (error) {
+
+    console.error("Flipbook Error:", error);
+
+    errorBox.textContent =
+      "ERROR: " +
+      (error.message || String(error));
+
+    statusBox.textContent =
+      "Flipbook लोड नहीं हो सकी।";
+
+  }
+
+}
+
+nextButton.addEventListener("click", () => {
+
+  if (pageFlip) {
+    pageFlip.flipNext();
+  }
+
+});
+
+prevButton.addEventListener("click", () => {
+
+  if (pageFlip) {
+    pageFlip.flipPrev();
+  }
+
+});
+
+startFlipbook();
+
+</script>
+
+</body>
+</html>
