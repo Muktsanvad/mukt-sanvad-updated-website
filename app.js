@@ -218,6 +218,22 @@ function setupControls() {
     zoomLevel = 1;
     updateZoom();
   });
+  // Desktop mouse wheel zoom
+stageElement.addEventListener("wheel", function(event) {
+  if (!event.ctrlKey && !event.target.closest("#flipBook")) return;
+
+  event.preventDefault();
+
+  const zoomStep = 0.15;
+
+  if (event.deltaY < 0) {
+    zoomLevel = Math.min(8, zoomLevel + zoomStep);
+  } else {
+    zoomLevel = Math.max(1, zoomLevel - zoomStep);
+  }
+
+  updateZoom();
+}, { passive: false });
   document.getElementById("fullscreenBtn")?.addEventListener("click", async () => {
     const reader = document.querySelector(".reader");
     try {
