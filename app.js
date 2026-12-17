@@ -207,7 +207,7 @@ function setupControls() {
   pageInput?.addEventListener("change", () => goToPage(pageInput.value));
 
   document.getElementById("zoomIn")?.addEventListener("click", () => {
-    zoomLevel = Math.min(3, zoomLevel + 0.1);
+    zoomLevel = Math.min(8, zoomLevel + 0.1);
     updateZoom();
   });
   document.getElementById("zoomOut")?.addEventListener("click", () => {
@@ -446,7 +446,7 @@ function setupPinchZoom() {
     if (activePointers.size >= 2 && pinchStartDistance > 0) {
       const pts = [...activePointers.values()];
       const distance = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      zoomLevel = Math.max(1, Math.min(3, pinchStartZoom * distance / pinchStartDistance));
+      zoomLevel = Math.max(1, Math.min(8, pinchStartZoom * distance / pinchStartDistance));
       clampPan();
       updateZoom();
       event.preventDefault();
