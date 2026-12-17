@@ -219,20 +219,27 @@ function setupControls() {
     updateZoom();
   });
   // Desktop mouse wheel zoom (only while pointer is over the newspaper)
-  bookViewport?.addEventListener("wheel", function(event) {
-    event.preventDefault();
+// Desktop Mouse Wheel Zoom
+stageElement?.addEventListener("wheel", function(event) {
 
-    // One consistent step per wheel notch; cap remains 800%.
-    const zoomStep = 0.15;
+  if (!event.target.closest("#flipBook")) return;
 
-    if (event.deltaY < 0) {
-      zoomLevel = Math.min(8, zoomLevel + zoomStep);
-    } else if (event.deltaY > 0) {
-      zoomLevel = Math.max(1, zoomLevel - zoomStep);
-    }
+  event.preventDefault();
+  event.stopPropagation();
+  event.stopImmediatePropagation();
 
-    updateZoom();
-  }, { passive: false });
+  const zoomStep = 0.15;
+
+  if (event.deltaY < 0) {
+    zoomLevel = Math.min(8, zoomLevel + zoomStep);
+  } else if (event.deltaY > 0) {
+    zoomLevel = Math.max(1, zoomLevel - zoomStep);
+  }
+
+  clampPan();
+  updateZoom();
+
+}, { capture: true, passive: false });
   document.getElementById("fullscreenBtn")?.addEventListener("click", async () => {
     const reader = document.querySelector(".reader");
     try {
