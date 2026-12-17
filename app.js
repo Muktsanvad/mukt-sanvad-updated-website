@@ -414,9 +414,37 @@ function setupPinchZoom() {
   if (!stageElement || !bookViewport) return;
 
   stageElement.addEventListener("pointerdown", event => {
-    if (event.pointerType !== "touch") return;
-    activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  // Desktop mouse drag support
+if (event.pointerType === "mouse") {
+  if (event.button !== 0 || zoomLevel <= 1.001) return;
 
+  activePointers.set(event.pointerId, {
+    x: event.clientX,
+    y: event.clientY
+  });
+
+  panPointerId = event.pointerId;
+  panStartX = event.clientX;
+  panStartY = event.clientY;
+  panOriginX = panX;
+  panOriginY = panY;
+
+  try {
+    stageElement.setPointerCapture(event.pointerId);
+  } catch (_) {}
+
+  stageElement.classList.add("dragging");
+  event.preventDefault();
+  event.stopPropagation();
+  return;
+}
+
+if (event.pointerType !== "touch") return;
+
+activePointers.set(event.pointerId, {
+  x: event.clientX,
+  y: event.clientY
+});
     if (activePointers.size === 2) {
       const pts = [...activePointers.values()];
       pinchStartDistance = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
