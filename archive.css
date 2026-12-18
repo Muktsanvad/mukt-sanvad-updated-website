@@ -11,6 +11,10 @@ body {
   line-height: 1.55;
 }
 
+button,input,select {
+  font: inherit;
+}
+
 .masthead {
   background: #172033;
   color: white;
@@ -92,7 +96,6 @@ body {
   border-radius: 10px;
   background: white;
   color: #172033;
-  font: inherit;
 }
 
 .calendar-head {
@@ -132,6 +135,7 @@ body {
 }
 
 .day {
+  min-width: 0;
   min-height: 64px;
   border: 1px solid #e4e9f0;
   border-radius: 10px;
@@ -142,7 +146,6 @@ body {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  font: inherit;
 }
 
 .day.empty {
@@ -159,7 +162,7 @@ body {
 }
 
 .day.issue:hover,
-.day.issue:focus {
+.day.issue:focus-visible {
   outline: 3px solid #b8e7c7;
 }
 
@@ -178,7 +181,32 @@ body {
   font-weight: 600;
 }
 
-/* Reader Header */
+.legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.dot.available {
+  background: #35a65c;
+}
+
+.dot.upcoming {
+  background: #a0a8b5;
+}
+
+/* READER */
 
 .reader-head {
   display: flex;
@@ -221,7 +249,6 @@ body {
   border: 0;
   padding: 11px 15px;
   border-radius: 10px;
-  font: inherit;
   font-weight: 750;
   font-size: 14px;
   cursor: pointer;
@@ -233,7 +260,7 @@ body {
   cursor: not-allowed;
 }
 
-.primary {
+.primary,.home-btn {
   background: #172033;
   color: white;
 }
@@ -241,11 +268,6 @@ body {
 .secondary {
   background: #edf1f6;
   color: #172033;
-}
-
-.home-btn {
-  background: #172033;
-  color: white;
 }
 
 .page-counter {
@@ -261,7 +283,6 @@ body {
   text-align: center;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
-  font: inherit;
 }
 
 .zoom-actions strong {
@@ -324,7 +345,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* PAGE THUMBNAILS */
+/* THUMBNAILS */
 
 .thumbnail-section {
   margin-top: 18px;
@@ -354,7 +375,6 @@ body {
   overflow-x: auto;
   padding: 5px 3px 12px;
   scroll-behavior: smooth;
-  overscroll-behavior-x: contain;
 }
 
 .thumb-loading {
@@ -379,7 +399,6 @@ body {
   display: block;
   max-width: 100%;
   height: auto;
-  box-shadow: 0 1px 4px #17203320;
 }
 
 .page-thumb span {
@@ -419,6 +438,7 @@ footer {
 /* MOBILE */
 
 @media(max-width:560px) {
+
   .masthead {
     align-items: flex-start;
     flex-direction: column;
