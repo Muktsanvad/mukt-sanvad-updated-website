@@ -1,0 +1,126 @@
+
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="theme-color" content="#172033">
+<meta name="description" content="मुक्त संवाद डिजिटल पुराने अंक">
+<title>पुराने अंक | मुक्त संवाद</title>
+<link rel="stylesheet" href="./archive.css">
+</head>
+<body>
+
+<header class="masthead">
+  <a class="brand" href="./index.html">
+    <span class="brand-name">मुक्त संवाद</span>
+    <span class="tagline">राष्ट्रीय हिंदी साप्ताहिक समाचार पत्र</span>
+  </a>
+  <span class="archive-label">डिजिटल अंक संग्रह</span>
+</header>
+
+<main class="wrap">
+
+<section id="archiveHome">
+  <section class="intro">
+    <p class="eyebrow">MUKT SANVAD · DIGITAL ARCHIVE</p>
+    <h1>पुराने अंक देखें</h1>
+    <p>वर्ष और महीना चुनें। उपलब्ध शनिवार की तारीख पर क्लिक करके अखबार पढ़ें।</p>
+  </section>
+
+  <section class="panel">
+    <div class="selectors">
+      <label>वर्ष
+        <select id="yearSelect">
+          <option value="2026">2026</option>
+        </select>
+      </label>
+      <label>महीना
+        <select id="monthSelect">
+          <option value="11">नवंबर</option>
+          <option value="12" selected>दिसंबर</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="calendar-head">
+      <button id="prevMonth" class="nav-btn" type="button">‹</button>
+      <h2 id="monthTitle">दिसंबर 2026</h2>
+      <button id="nextMonth" class="nav-btn" type="button">›</button>
+    </div>
+
+    <div class="calendar" id="calendar"></div>
+
+    <div class="legend">
+      <span><i class="dot available"></i> PDF उपलब्ध</span>
+      <span><i class="dot upcoming"></i> आगामी अंक</span>
+    </div>
+  </section>
+</section>
+
+<section class="reader panel" id="pdfReader" hidden>
+
+  <div class="reader-head">
+    <div>
+      <p class="eyebrow">MUKT SANVAD · PDF READER</p>
+      <h2 id="readerTitle">अखबार</h2>
+      <p id="readerHint">अखबार तैयार हो रहा है...</p>
+    </div>
+
+    <div class="reader-nav">
+      <button id="backBtn" class="btn secondary" type="button">← कैलेंडर</button>
+      <a class="btn home-btn" href="./index.html">⌂ मुख्य पृष्ठ</a>
+    </div>
+  </div>
+
+  <div class="reader-actions">
+    <button id="prevPage" class="btn secondary" type="button">← पिछला</button>
+
+    <span class="page-counter">
+      <input id="pageNumber" type="number" min="1" value="1" inputmode="numeric">
+      <span id="pageTotal">/ 0</span>
+    </span>
+
+    <button id="nextPage" class="btn secondary" type="button">अगला →</button>
+  </div>
+
+  <div class="zoom-actions">
+    <button id="zoomOut" class="btn secondary" type="button">−</button>
+    <strong id="zoomLabel">100%</strong>
+    <button id="zoomIn" class="btn secondary" type="button">+</button>
+    <button id="zoomReset" class="btn secondary" type="button">Fit</button>
+    <a id="downloadBtn" class="btn primary" href="#" target="_blank" rel="noopener">↓ डाउनलोड</a>
+  </div>
+
+  <div id="pdfViewer" class="pdf-viewer">
+    <div id="pdfStatus">PDF लोड हो रही है...</div>
+    <div id="pdfPages"></div>
+  </div>
+
+  <div class="thumbnail-section">
+    <div class="thumbnail-heading">
+      <strong>पेज थंबनेल</strong>
+      <span>किसी भी पेज पर सीधे जाने के लिए क्लिक करें</span>
+    </div>
+    <div id="pageThumbnails" class="page-thumbnails">
+      <span class="thumb-loading">थंबनेल तैयार हो रहे हैं...</span>
+    </div>
+  </div>
+
+  <p id="pdfError" class="pdf-error" hidden></p>
+
+  <p class="footnote">
+    मोबाइल पर दो उँगलियों से Zoom करें। Desktop पर माउस व्हील या Zoom बटन इस्तेमाल करें।
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+© मुक्त संवाद | राष्ट्रीय हिंदी साप्ताहिक समाचार पत्र
+</footer>
+
+<script type="module" src="./archive.js"></script>
+</body>
+</html>
