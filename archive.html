@@ -35,6 +35,7 @@
           <option value="2026">2026</option>
         </select>
       </label>
+
       <label>महीना
         <select id="monthSelect">
           <option value="11">नवंबर</option>
@@ -68,20 +69,26 @@
     </div>
 
     <div class="reader-nav">
-      <button id="backBtn" class="btn secondary" type="button">← कैलेंडर</button>
+      <button id="backBtn" class="btn secondary" type="button">
+        ← कैलेंडर
+      </button>
       <a class="btn home-btn" href="./index.html">⌂ मुख्य पृष्ठ</a>
     </div>
   </div>
 
   <div class="reader-actions">
-    <button id="prevPage" class="btn secondary" type="button">← पिछला</button>
+    <button id="prevPage" class="btn secondary" type="button">
+      ← पिछला
+    </button>
 
     <span class="page-counter">
       <input id="pageNumber" type="number" min="1" value="1" inputmode="numeric">
       <span id="pageTotal">/ 0</span>
     </span>
 
-    <button id="nextPage" class="btn secondary" type="button">अगला →</button>
+    <button id="nextPage" class="btn secondary" type="button">
+      अगला →
+    </button>
   </div>
 
   <div class="zoom-actions">
@@ -89,7 +96,9 @@
     <strong id="zoomLabel">100%</strong>
     <button id="zoomIn" class="btn secondary" type="button">+</button>
     <button id="zoomReset" class="btn secondary" type="button">Fit</button>
-    <a id="downloadBtn" class="btn primary" href="#" target="_blank" rel="noopener">↓ डाउनलोड</a>
+    <a id="downloadBtn" class="btn primary" href="#" download>
+      ↓ डाउनलोड
+    </a>
   </div>
 
   <div id="pdfViewer" class="pdf-viewer">
@@ -102,6 +111,7 @@
       <strong>पेज थंबनेल</strong>
       <span>किसी भी पेज पर सीधे जाने के लिए क्लिक करें</span>
     </div>
+
     <div id="pageThumbnails" class="page-thumbnails">
       <span class="thumb-loading">थंबनेल तैयार हो रहे हैं...</span>
     </div>
