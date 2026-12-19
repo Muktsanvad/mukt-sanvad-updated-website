@@ -14,7 +14,7 @@ const SUPABASE_URL =
 const BUCKET = "newspaper-archive";
 
 // यहाँ अपनी Supabase Publishable Key डालें
-const PUBLIC_ANON_KEY = sb_publishable_4zh7-CXB-cSbPZSpaIBxDg_TxJemkbD;
+const PUBLIC_ANON_KEY = "sb_publishable_4zh7-CXB-cSbPZSpaIBxDg_TxJemkbD";
 
 const BASE =
 `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}`;
@@ -41,7 +41,6 @@ async function loadMonthIssues(y, m) {
       method: "POST",
       headers: {
         "apikey": PUBLIC_ANON_KEY,
-        "Authorization": `Bearer ${PUBLIC_ANON_KEY}`,
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
