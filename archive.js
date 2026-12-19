@@ -3,27 +3,104 @@ import * as pdfjsLib from "./pdf.mjs";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = "./pdf.worker.mjs";
 
+
 // ======================================
-// SUPABASE STORAGE
+// SUPABASE AUTO ARCHIVE
 // ======================================
+
+const SUPABASE_URL =
+"https://iqfupfcbcfybkazuxdlv.supabase.co";
+
+const BUCKET = "newspaper-archive";
+
+// यहाँ अपनी Supabase Publishable Key डालें
+const PUBLIC_ANON_KEY = sb_publishable_4zh7-CXB-cSbPZSpaIBxDg_TxJemkbD;
 
 const BASE =
-"https://iqfupfcbcfybkazuxdlv.supabase.co/storage/v1/object/public/newspaper-archive";
+`${SUPABASE_URL}/storage/v1/object/public/${BUCKET}`;
 
-const ISSUES = {
-  "2026-11-07": `${BASE}/2026/November/07.pdf`,
-  "2026-11-14": `${BASE}/2026/November/14.pdf`,
-  "2026-11-21": `${BASE}/2026/November/21.pdf`,
-  "2026-11-28": `${BASE}/2026/November/28.pdf`,
+const ISSUES = {};
 
-  "2026-12-05": `${BASE}/2026/December/05.pdf`,
-  "2026-12-12": `${BASE}/2026/December/12.pdf`
-};
-
-const UPCOMING = [
-  "2026-12-19",
-  "2026-12-26"
+const MONTH_FOLDERS = [
+  "January", "February", "March", "April",
+  "May", "June", "July", "August",
+  "September", "October", "November", "December"
 ];
+
+let calendarLoadToken = 0;
+
+// Supabase से महीने की PDF सूची पढ़ें
+async function loadMonthIssues(y, m) {
+
+  const folder = MONTH_FOLDERS[m];
+  const prefix = `${y}/${folder}`;
+
+  const response = await fetch(
+    `${SUPABASE_URL}/storage/v1/object/list/${BUCKET}`,
+    {
+      method: "POST",
+      headers: {
+        "apikey": PUBLIC_ANON_KEY,
+        "Authorization": `Bearer ${PUBLIC_ANON_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        prefix: prefix,
+        limit: 100,
+        offset: 0,
+        sortBy: {
+          column: "name",
+          order: "asc"
+        }
+      })
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      `Supabase listing error: ${response.status}`
+    );
+  }
+
+  const files = await response.json();
+
+  // इस महीने की पुरानी सूची हटाएँ
+  const monthPrefix =
+    `${y}-${String(m + 1).padStart(2, "0")}-`;
+
+  Object.keys(ISSUES).forEach(key => {
+    if (key.startsWith(monthPrefix)) {
+      delete ISSUES[key];
+    }
+  });
+
+  // केवल वास्तविक PDF फाइलें जोड़ें
+  files.forEach(file => {
+
+    if (!file.name || file.id === null) return;
+
+    const match = file.name.match(/^(\d{1,2})\.pdf$/i);
+
+    if (!match) return;
+
+    const day = Number(match[1]);
+    const date = new Date(y, m, day);
+
+    if (
+      date.getFullYear() !== y ||
+      date.getMonth() !== m ||
+      date.getDate() !== day
+    ) return;
+
+    const key =
+      `${y}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+    ISSUES[key] =
+      `${BASE}/${y}/${folder}/${file.name}`;
+  });
+
+  console.log("Supabase archive loaded:", ISSUES);
+}
 
 const MONTHS = [
   "जनवरी","फरवरी","मार्च","अप्रैल",
@@ -81,7 +158,21 @@ function dateLabel(key) {
 // CALENDAR
 // ======================================
 
-function renderCalendar() {
+async function renderCalendar() {
+    const viewYear = year;
+  const viewMonth = month;
+  const token = ++calendarLoadToken;
+
+  try {
+    await loadMonthIssues(viewYear, viewMonth);
+  } catch (error) {
+    console.error("Archive loading failed:", error);
+    $("calendar").textContent =
+      "Supabase से अंक सूची नहीं मिल सकी। कृपया पुनः प्रयास करें।";
+    return;
+  }
+
+  if (token !== calendarLoadToken) return;
 
   $("yearSelect").value = String(year);
   $("monthSelect").value = String(month+1);
@@ -112,7 +203,18 @@ function renderCalendar() {
 
     const key = dateKey(year,month,d);
     const available = Object.hasOwn(ISSUES,key);
-    const upcoming = UPCOMING.includes(key);
+ const today = new Date();
+
+const todayKey = dateKey(
+  today.getFullYear(),
+  today.getMonth(),
+  today.getDate()
+);
+
+const upcoming =
+  !available &&
+  new Date(year, month, d).getDay() === 6 &&
+  key >= todayKey;
 
     const button = document.createElement("button");
 
